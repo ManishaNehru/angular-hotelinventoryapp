@@ -1,0 +1,16 @@
+<form>
+    <div class="form-group">
+        <input #emailControl="ngModel"  hinventEmailvalidator hinventHover="yellow" class="form-control" type="text" name="email" placeholder="email" [(ngModel)]="email">
+     <!-- <div *ngIf="emailControl.errors?.['email']">
+        {{emailControl.errors.errors?.['email']}}</div> -->
+        <div *ngIf="emailControl.errors?.['forbiddenUsername']">
+            "admin" is a forbidden username.
+          </div>
+    </div>
+    <div class="form-group">
+        <input hinventHover="pink" class="form-control" type="text" name="password" placeholder="password"  [(ngModel)]="password">
+    </div>
+    <div class="form-group">
+        <button  class="btn btn-primary" (click)="login()">Login</button>
+    </div>
+</form>

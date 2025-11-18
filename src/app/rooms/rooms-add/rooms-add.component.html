@@ -1,0 +1,45 @@
+<div *ngIf="successMsg !==''" class="alert alert-success">
+    <h1>{{successMsg}}</h1>
+</div>
+
+<form #roomsForm="ngForm" (ngSubmit)="addRoom(roomsForm)">
+    <div class="form-group">
+        <input type="text" required placeholder="roomNumber" [(ngModel)]="room.roomNumber" class="form-control"
+            name="roomNumber">
+    </div>
+    <div class="form-group">
+        <input type="text" required placeholder="roomType" [(ngModel)]="room.roomType" class="form-control"
+            name="roomType">
+    </div>
+    <div class="form-group">
+        <input #amenitiesfield="ngModel"  required type="text" minlength="5" maxlength="10" placeholder="amenities" [(ngModel)]="room.amenities" class="form-control"
+            name="amenities">
+            <div *ngIf="amenitiesfield.errors?.['minlength']" class="alert alert-danger">
+                Required {{amenitiesfield.errors?.['minlength'].requiredLength}} but actual length is {{amenitiesfield.errors?.['minlength'].actualLength}}
+            </div>
+            <!-- <div>{{amenitiesfield.dirty |json}}</div> -->
+            <div *ngIf="amenitiesfield.dirty && amenitiesfield.errors?.['required']" class="alert alert-danger">
+                Value should be provided!
+            </div>
+    </div>
+    <div class="form-group">
+        <input type="number" required placeholder="price" [(ngModel)]="room.price" class="form-control" name="price">
+    </div>
+    <div class="form-group">
+        <input type="text" required placeholder="photos" [(ngModel)]="room.photos" class="form-control" name="photos">
+    </div>
+    <div class="form-group">
+        <input type="datetime" required placeholder="checkinTime" [(ngModel)]="room.checkinTime" class="form-control"
+            name="checkinTime">
+    </div>
+    <div class="form-group">
+        <input type="datetime" required placeholder="checkoutTime" [(ngModel)]="room.checkoutTime" class="form-control"
+            name="checkoutTime">
+    </div>
+    <div class="form-group">
+        <input required type="number" [min]="1"  [max]="3" placeholder="rating" [(ngModel)]="room.rating" class="form-control" name="rating">
+    </div>
+    <div>
+        <button [disabled]="roomsForm.invalid" class="btn btn-primary" type="submit">submit</button>
+    </div>
+</form>

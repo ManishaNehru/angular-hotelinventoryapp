@@ -1,0 +1,24 @@
+<!-- <p>rooms works!</p>
+<p>Welcome to {{hotelname}}</p>
+
+<div [hidden]="hide" [innerText]="noOfRooms"></div>
+<div>{{selectedRoom |json}}</div> -->
+
+    <!-- <h1>Rooms Count:{{roomsCount$ |async}}</h1> -->
+<!-- <hinvent-header></hinvent-header>
+<hinvent-header></hinvent-header>
+<hinvent-header></hinvent-header> -->
+<!-- <hinvent-header></hinvent-header> -->
+ {{priceFilter |json}}
+ <div>
+    <input type="number" class="form-control" placeholder="price filter" [formControl]="priceFilter">
+ </div>
+<div *ngIf="$rooms|async as rooms">Room list
+<hinvent-rooms-list [roomsParent]="rooms" (selectRoomEvent)="getRoomList($event)" [price]="priceFilter.value" [title]="title"></hinvent-rooms-list>
+<div><button class="btn btn-success" routerLink="add">Add room</button></div>
+</div>
+<button (click)="onToggle()">
+    Toggle</button>
+<button (click)="editRoom()">Edit Room</button><br><br>
+<button (click)="deleteRoom()">delete</button>
+<router-outlet></router-outlet>

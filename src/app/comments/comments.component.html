@@ -1,0 +1,16 @@
+<table>
+    <tr>
+          <th>id</th>
+        <th>postId</th>
+          <th>name</th>
+           <th>email</th>
+            <!-- <th>body</th> -->
+    </tr>
+    <tr *ngFor="let comment of comment$ |async">
+        <td>{{comment.id}}</td>
+         <td>{{comment.postId}}</td>
+          <td>{{comment.name}}</td>
+           <td>{{comment.email}}</td>
+            <!-- <td></td> -->
+    </tr>
+</table>
